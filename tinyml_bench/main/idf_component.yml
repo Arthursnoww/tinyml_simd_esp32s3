@@ -1,0 +1,5 @@
+dependencies:
+  idf:
+    version: ">=5.2"
+  # TensorFlow Lite Micro da Espressif; traz o esp-nn (kernels com e sem SIMD) como dependencia
+  espressif/esp-tflite-micro: "^1.3.5"

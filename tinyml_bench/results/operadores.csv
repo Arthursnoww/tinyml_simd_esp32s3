@@ -1,0 +1,17 @@
+run,model,quant,backend,idx,op,calls,avg_cycles,avg_us,share_pct
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,0,CONV_2D,20,1412845,5886.9,73.66
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,1,MAX_POOL_2D,20,46726,194.7,2.44
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,2,CONV_2D,20,392870,1637.0,20.48
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,3,MAX_POOL_2D,20,17680,73.7,0.92
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,4,RESHAPE,20,610,2.5,0.03
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,5,FULLY_CONNECTED,20,40552,169.0,2.11
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,6,FULLY_CONNECTED,20,2094,8.7,0.11
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,7,SOFTMAX,20,4774,19.9,0.25
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,0,CONV_2D,20,584077,2433.7,76.87
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,1,MAX_POOL_2D,20,15358,64.0,2.02
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,2,CONV_2D,20,103471,431.1,13.62
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,3,MAX_POOL_2D,20,4331,18.0,0.57
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,4,RESHAPE,20,2414,10.1,0.32
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,5,FULLY_CONNECTED,20,12674,52.8,1.67
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,6,FULLY_CONNECTED,20,3630,15.1,0.48
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,7,SOFTMAX,20,33912,141.3,4.46

@@ -1,0 +1,5 @@
+run,model,quant,backend,what,phase,n,mean_us,std_us,min_us,p50_us,p95_us,p99_us,max_us,mean_cycles
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,invoke,bench,1000,7991.14,6.97,7970,7987,8000,8000,8000,1917679
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,quant+invoke+dequant,bench,1000,8086.16,5.41,8065,8089,8092,8096,8101,1940486
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,invoke,bench,1000,3168.63,6.21,3154,3170,3176,3183,3186,760106
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,quant+invoke+dequant,bench,1000,3269.74,6.76,3254,3270,3279,3284,3291,784543

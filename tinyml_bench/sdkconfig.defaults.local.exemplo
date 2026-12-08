@@ -1,0 +1,15 @@
+# Copie este arquivo para sdkconfig.defaults.local e ajuste para a sua montagem.
+# Ele entra em todos os builds do tools/run_all.sh.
+
+# Modelo do INA (escolha um)
+CONFIG_BENCH_INA219=y
+# CONFIG_BENCH_INA226=y
+
+CONFIG_BENCH_INA_SDA_GPIO=8
+CONFIG_BENCH_INA_SCL_GPIO=9
+CONFIG_BENCH_INA_ADDR=0x40
+CONFIG_BENCH_INA_SHUNT_MOHM=100
+CONFIG_BENCH_MARKER_GPIO=4
+
+# Sem INA? Desligue a medicao de energia (latencia, CPU e memoria continuam):
+

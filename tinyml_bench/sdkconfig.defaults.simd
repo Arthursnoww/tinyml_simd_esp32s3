@@ -1,0 +1,5 @@
+# "Com SIMD": esp-nn com as rotinas em assembly vetorial do ESP32-S3
+CONFIG_ESP_TFLITE_MICRO_USE_ESP_NN=y
+CONFIG_NN_OPTIMIZED=y
+# Requantizacao exata (mesmo resultado bit a bit dos kernels de referencia)
+# CONFIG_NN_SKIP_NUDGE is not set

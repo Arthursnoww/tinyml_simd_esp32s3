@@ -1,0 +1,142 @@
+menu "TinyML benchmark"
+
+    choice BENCH_MODEL
+        prompt "Modelo"
+        default BENCH_MODEL_MW
+        help
+            Os arquivos de cada modelo ficam em main/models/<nome>/ (model_data e test_vectors
+            gerados pelo notebook correspondente).
+
+        config BENCH_MODEL_MW
+            bool "Magic Wand (gestos, main/models/mw)"
+        config BENCH_MODEL_MS
+            bool "Micro Speech (palavras-chave, main/models/ms)"
+        config BENCH_MODEL_RN8
+            bool "ResNet-8 / CIFAR-10 (main/models/rn8)"
+        config BENCH_MODEL_VWW
+            bool "Visual Wake Words / MobileNetV1 0.25 (main/models/vww)"
+    endchoice
+
+    choice BENCH_QUANT
+        prompt "Quantizacao"
+        default BENCH_QUANT_PTQ
+
+        config BENCH_QUANT_PTQ
+            bool "PTQ int8"
+        config BENCH_QUANT_QAT
+            bool "QAT int8"
+    endchoice
+
+    config BENCH_ARENA_KB
+        int "Tensor arena (KB)"
+        default 32 if BENCH_MODEL_MW
+        default 48 if BENCH_MODEL_MS
+        default 96 if BENCH_MODEL_RN8
+        default 160 if BENCH_MODEL_VWW
+        help
+            Memoria de trabalho do TFLite Micro, na SRAM interna. O valor realmente usado sai
+            na linha #M,MEM (arena_used). Se o AllocateTensors falhar, aumente.
+
+    config BENCH_MODEL_IN_RAM
+        bool "Copiar o modelo da flash para a SRAM interna"
+        default n
+        help
+            Por padrao o modelo e lido da flash (via cache). Com esta opcao ele e copiado para a
+            SRAM antes das medicoes. O VWW (~300 KB) pode nao caber; nesse caso fica na flash e
+            o log avisa (#M,INFO,model_location=...).
+
+    config BENCH_START_DELAY_MS
+        int "Espera antes de comecar (ms)"
+        default 3000
+        help
+            Da tempo do script de captura abrir a porta serial depois do flash e do reset, e
+            para a alimentacao e o INA estabilizarem.
+
+    config BENCH_WARMUP_ITERATIONS
+        int "Inferencias de aquecimento (nao medidas)"
+        default 10
+
+    config BENCH_ITERATIONS
+        int "Inferencias medidas no teste de latencia"
+        default 1000 if BENCH_MODEL_MW || BENCH_MODEL_MS
+        default 300 if BENCH_MODEL_RN8
+        default 100 if BENCH_MODEL_VWW
+
+    config BENCH_PROFILE_ITERATIONS
+        int "Inferencias no perfil por operador"
+        default 20
+
+    config BENCH_PERIODIC_HZ
+        int "Taxa de inferencia da fase periodica (Hz)"
+        range 1 1000
+        default 25 if BENCH_MODEL_MW
+        default 50 if BENCH_MODEL_MS
+        default 1 if BENCH_MODEL_RN8 || BENCH_MODEL_VWW
+        help
+            Simula a aplicacao real: Magic Wand a 25 Hz (uma inferencia por amostra do
+            acelerometro), Micro Speech a 50 Hz (uma por passo de 20 ms do audio) e os modelos
+            de imagem a 1 quadro por segundo. Daqui saem a carga de CPU e a potencia media.
+
+    config BENCH_POWER_WINDOW_MS
+        int "Duracao de cada janela de medicao (ms)"
+        default 10000
+
+    menu "Medicao de energia (INA219 / INA226)"
+
+        config BENCH_POWER_ENABLE
+            bool "Medir energia com INA"
+            default y
+
+        choice BENCH_INA_CHIP
+            prompt "Modelo do INA"
+            depends on BENCH_POWER_ENABLE
+            default BENCH_INA219
+
+            config BENCH_INA219
+                bool "INA219"
+            config BENCH_INA226
+                bool "INA226"
+        endchoice
+
+        config BENCH_INA_SDA_GPIO
+            int "GPIO do SDA"
+            depends on BENCH_POWER_ENABLE
+            default 8
+
+        config BENCH_INA_SCL_GPIO
+            int "GPIO do SCL"
+            depends on BENCH_POWER_ENABLE
+            default 9
+
+        config BENCH_INA_I2C_HZ
+            int "Frequencia do I2C (Hz)"
+            depends on BENCH_POWER_ENABLE
+            default 400000
+
+        config BENCH_INA_ADDR
+            hex "Endereco I2C do INA"
+            depends on BENCH_POWER_ENABLE
+            default 0x40
+
+        config BENCH_INA_SHUNT_MOHM
+            int "Resistor shunt (miliohms)"
+            depends on BENCH_POWER_ENABLE
+            default 100
+            help
+                Os modulos comuns de INA219 e INA226 usam 0,1 ohm (marcado R100) = 100.
+
+        config BENCH_POWER_REPEATS
+            int "Repeticoes das janelas de energia"
+            default 3
+
+        config BENCH_MARKER_GPIO
+            int "GPIO marcador das janelas (-1 desliga)"
+            depends on BENCH_POWER_ENABLE
+            default 4
+            help
+                Fica em nivel alto durante cada janela de medicao. Util para conferir com
+                osciloscopio ou com um medidor externo.
+
+    endmenu
+
+endmenu

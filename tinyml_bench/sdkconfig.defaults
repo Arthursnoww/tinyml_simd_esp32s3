@@ -1,0 +1,24 @@
+# ---- Comum a todos os builds do benchmark ----
+CONFIG_IDF_TARGET="esp32s3"
+
+# CPU fixa em 240 MHz, sem DFS nem light sleep (as medicoes precisam de clock constante)
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+# CONFIG_PM_ENABLE is not set
+
+# Otimizacao de desempenho (-O2), igual para todas as configuracoes
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# Tick de 1 ms: a leitura do INA roda a 1 kHz
+CONFIG_FREERTOS_HZ=1000
+
+# A inferencia ocupa o nucleo 1 sem pausas durante as medicoes:
+# o watchdog nao deve vigiar a tarefa idle desse nucleo
+# CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1 is not set
+
+# Flash de 4 MB com particao de aplicacao de 3 MB (o VWW com os vetores passa de 1 MB)
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=4096
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y

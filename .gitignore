@@ -1,0 +1,31 @@
+# Compilação do ESP-IDF
+build/
+build_*/
+*.bin
+*.elf
+*.map
+
+# Configuração gerada (o que importa fica nos sdkconfig.defaults*)
+sdkconfig
+sdkconfig.old
+
+# Componentes baixados automaticamente pelo gerenciador
+managed_components/
+
+# Configuração local da sua máquina (portas, caminhos)
+sdkconfig.defaults.local
+
+# Logs brutos de coleta (ver observação abaixo)
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editor e sistema
+.vscode/
+.idea/
+.DS_Store
+*.swp
+

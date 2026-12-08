@@ -1,0 +1,148 @@
+{
+  "modelo": "CNN Magic Wand (TFLM, versão ESP32 + MPU6050)",
+  "pesos": "treinado neste notebook",
+  "repositorio": "stefan-spiss/MagicWand-TFLite-ESP32-MPU6050@19ab4d8",
+  "parametros": 4300,
+  "macs": 62016,
+  "float_epocas": 50,
+  "qat_epocas": 10,
+  "qat_lr": 0.0001,
+  "calibracao_ptq": "200 janelas de treino",
+  "janelas": {
+    "treino": 17046,
+    "validacao": 226,
+    "teste": 234
+  },
+  "tensorflow": "2.21.0",
+  "operadores": {
+    "ptq": {
+      "CONV_2D": 2,
+      "FULLY_CONNECTED": 2,
+      "MAX_POOL_2D": 2,
+      "RESHAPE": 1,
+      "SOFTMAX": 1
+    },
+    "qat": {
+      "CONV_2D": 2,
+      "FULLY_CONNECTED": 2,
+      "MAX_POOL_2D": 2,
+      "RESHAPE": 1,
+      "SOFTMAX": 1
+    }
+  },
+  "quantizacao": {
+    "ptq": {
+      "in_scale": 0.8449791073799133,
+      "in_zp": -5.0,
+      "out_scale": 0.00390625,
+      "out_zp": -128.0
+    },
+    "qat": {
+      "in_scale": 1.1075294017791748,
+      "in_zp": -1.0,
+      "out_scale": 0.00390625,
+      "out_zp": -128.0
+    }
+  },
+  "metricas": {
+    "float": {
+      "accuracy": 0.9401709401709402,
+      "precision_macro": 0.9451838125187182,
+      "recall_macro": 0.9402113459399333,
+      "f1_macro": 0.9398729069672467,
+      "confusion_matrix": [
+        [
+          52,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          62,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          60,
+          2
+        ],
+        [
+          1,
+          1,
+          10,
+          46
+        ]
+      ],
+      "tflite_bytes": 20536
+    },
+    "ptq_int8": {
+      "accuracy": 0.9316239316239316,
+      "precision_macro": 0.9417140277989335,
+      "recall_macro": 0.9313125695216908,
+      "f1_macro": 0.9306680672268908,
+      "confusion_matrix": [
+        [
+          52,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          62,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          61,
+          1
+        ],
+        [
+          1,
+          1,
+          13,
+          43
+        ]
+      ],
+      "tflite_bytes": 9320
+    },
+    "qat_int8": {
+      "accuracy": 0.9316239316239316,
+      "precision_macro": 0.9387785330156126,
+      "recall_macro": 0.9315906562847609,
+      "f1_macro": 0.9310381061724345,
+      "confusion_matrix": [
+        [
+          52,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          62,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          60,
+          2
+        ],
+        [
+          1,
+          1,
+          12,
+          44
+        ]
+      ],
+      "tflite_bytes": 9352
+    }
+  }
+}

@@ -1,0 +1,3 @@
+run,model,quant,backend,model_bytes,model_location,selftest_all_pass,selftest_correct,selftest_cases,invoke_mean_us,invoke_std_us,invoke_p50_us,invoke_p95_us,invoke_mean_cycles,e2e_mean_us,e2e_std_us,arena_used,heap_internal_min_free,idle_mw,idle_mw_std,continuous_mw,energy_per_inf_uj,energy_per_inf_uj_std,net_energy_per_inf_uj,periodic_hz,periodic_mw,cpu_load_pct,done_ok
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,9320,flash,1,7,8,7991.14,6.97,7987,8000,1917679,8086.16,5.41,5132,340456,,,,,,,25,,20.22,1
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,9320,flash,1,7,8,3168.63,6.21,3170,3176,760106,3269.74,6.76,6396,340556,,,,,,,25,,8.22,1

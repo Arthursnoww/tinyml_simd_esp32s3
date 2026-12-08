@@ -1,0 +1,2 @@
+Copie para esta pasta os 4 arquivos do .zip gerado pelo notebook deste modelo:
+  model_data.h  model_data.cc  test_vectors.h  test_vectors.cc

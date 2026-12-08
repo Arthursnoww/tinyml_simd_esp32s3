@@ -1,0 +1,9 @@
+run,model,quant,backend,stage,heap_internal_free,heap_internal_min_free,heap_internal_largest_block,heap_internal_total,psram_free,arena_bytes,arena_used,stack_min_free_bytes
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,boot,394284,389324,335872,415604,0,32768,0,5972
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,after_alloc,360984,360984,303104,415604,0,32768,5132,5588
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,after_bench,360828,340456,303104,415604,0,32768,5132,5524
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,end,360828,340456,303104,415604,0,32768,5132,5524
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,boot,394228,389268,335872,415548,0,32768,0,5972
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,after_alloc,360928,360928,303104,415548,0,32768,6396,5284
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,after_bench,360928,340556,303104,415548,0,32768,6396,5252
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,end,360928,340556,303104,415548,0,32768,6396,5252

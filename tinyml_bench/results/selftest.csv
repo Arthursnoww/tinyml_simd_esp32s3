@@ -1,0 +1,17 @@
+run,model,quant,backend,case,expected,pred,p_pred,max_diff_lsb,pass
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,wing_10,wing,wing,0.996,0,1
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,wing_202,wing,wing,0.996,0,1
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,ring_74,ring,ring,0.996,0,1
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,ring_227,ring,ring,0.996,0,1
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,slope_23,slope,slope,0.996,0,1
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,slope_153,slope,slope,0.992,0,1
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,negative_35,negative,slope,0.832,0,1
+mw_ptq_ansi,magic_wand,PTQ_INT8,esp_nn_ansi,negative_126,negative,negative,0.996,0,1
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,wing_10,wing,wing,0.996,0,1
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,wing_202,wing,wing,0.996,0,1
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,ring_74,ring,ring,0.996,0,1
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,ring_227,ring,ring,0.996,0,1
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,slope_23,slope,slope,0.996,0,1
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,slope_153,slope,slope,0.992,0,1
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,negative_35,negative,slope,0.832,0,1
+mw_ptq_simd,magic_wand,PTQ_INT8,esp_nn_simd,negative_126,negative,negative,0.996,0,1
